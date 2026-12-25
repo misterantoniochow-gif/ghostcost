@@ -6,3 +6,7 @@ These files allow on-device recognition without a third-party CDN.
 
 See LICENSE in this directory for the Apache license.
 
+
+DM Sans and Bricolage Grotesque variable Latin webfonts via Fontsource 5.2.5, SIL Open Font License 1.1. See DM-Sans-LICENSE and Bricolage-LICENSE.
+
+Three.js 0.161.0, MIT. See Three-LICENSE.

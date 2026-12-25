@@ -12,6 +12,10 @@ Would you delay your trip by four months for a new phone? GhostCost turns a stic
 4. Move **Set a limit** to two months. The most you can spend up front is $580 under these assumptions. Try adding one cent.
 5. Choose **Scan price tag** to try the example or a photo. Confirm a number before using it.
 
+## Motion controls
+
+The ghost and coins are procedural meshes rendered with a locally bundled copy of Three.js. Tap the ghost or change the sample to spin it. Browsers without WebGL show an illustrated ghost. The price tag follows the selected purchase. Use the pause button in the header to stop motion. The app follows your system’s reduced-motion setting and suspends the scene when it leaves the viewport.
+
 ## Model
 
 Use after-tax prices in one currency. Switching currency changes the display unit only. Inputs are converted to integer cents. Both items have the same monthly extras. The full first-year cost is reserved upfront, with no credit, interest, taxes beyond the supplied prices or resale value. Savings contributions arrive monthly starting next month.

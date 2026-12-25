@@ -14,7 +14,9 @@
     <title>GhostCost • The price behind the price</title>
     <link rel="icon" href="ghost.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="experience.css" />
     <script type="module" src="app.mjs"></script>
+    <script type="module" src="experience.mjs"></script>
   </head>
   <body>
     <header>
@@ -35,32 +37,47 @@
             <option>PHP</option>
           </select>
         </div>
+        <button id="motion" aria-label="Pause animations"></button>
       </nav>
     </header>
     <main>
-      <div class="intro row">
-        <div>
-          <h1>What’s the <em>real</em> price?</h1>
+      <div class="intro hero">
+        <div class="copy">
+          <div class="kicker"><i></i> The hidden cost calculator</div>
+          <h1>What’s the<br /><em>real</em> price?</h1>
           <p>
-            See how a purchase changes your work hours and your next savings
-            goal.
+            Turn a price tag into work hours. See how much longer you’d wait for
+            your next goal.
           </p>
+          <div class="actions">
+            <button id="scan">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M2 8V3h6m8 0h6v5m0 8v5h-6m-8 0H2v-5M0 12h24M6 7v3m4-3v3m4-3v3m4-3v3M6 14v3m4-3v3m4-3v3m4-3v3"
+                /></svg
+              >Scan price tag</button
+            ><button id="start">Enter a price ↓</button>
+          </div>
         </div>
-        <button id="scan">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path
-              d="M2 8V3h6m8 0h6v5m0 8v5h-6m-8 0H2v-5M0 12h24M6 7v3m4-3v3m4-3v3m4-3v3M6 14v3m4-3v3m4-3v3m4-3v3"
-            /></svg
-          >Scan price tag
-        </button>
+        <div id="stage" aria-hidden="true">
+          <div id="backdrop"></div>
+          <canvas id="dots"></canvas
+          ><img id="fallback" src="ghost.svg" alt="" /><canvas
+            id="model"
+          ></canvas>
+          <div id="tag">
+            <b id="sticker"></b>
+            <div></div>
+          </div>
+        </div>
       </div>
       <div id="layout">
-        <div id="controls">
+        <div id="controls" data-reveal>
           <section>
             <div class="row">
               <h2><span>01</span>The purchase</h2>
@@ -119,6 +136,7 @@
           </section>
         </div>
         <div class="right">
+          <div id="slot"></div>
           <article id="paper" aria-live="polite">
             <div class="receiptTop">
               <b>GHOSTCOST</b><span id="serial">USD / 12 MONTHS</span>
@@ -145,11 +163,12 @@
             <div class="barcode"></div>
           </article>
         </div>
-        <section id="reverse">
+        <section id="reverse" data-reveal>
           <div>
             <div class="mini">03 / SET A LIMIT</div>
             <h2>How long can your goal wait?</h2>
             <label for="wait">Allow up to <b id="waitText"></b> of delay</label>
+            <div id="months" aria-hidden="true"></div>
             <input type="range" min="0" max="12" step="1" value="2" id="wait" />
             <div class="row">
               <small>On time</small><small>+12 months</small>
