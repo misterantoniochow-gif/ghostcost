@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Scan a price and see the hours, first-year costs and savings goals behind it."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+    />
+    <title>GhostCost • The price behind the price</title>
+    <link rel="icon" href="ghost.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img src="ghost.svg" width="44" alt="" />GhostCost
+        </div>
+        <div class="row">
+          <button id="how">How it works</button
+          ><select aria-label="Currency unit" id="currency">
+            <option>USD</option>
+            <option>CAD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>AUD</option>
+            <option>HKD</option>
+            <option>INR</option>
+            <option>PHP</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="intro row">
+        <div>
+          <h1>What’s the <em>real</em> price?</h1>
+          <p>
+            See how a purchase changes your work hours and your next savings
+            goal.
+          </p>
+        </div>
+        <button id="scan">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M2 8V3h6m8 0h6v5m0 8v5h-6m-8 0H2v-5M0 12h24M6 7v3m4-3v3m4-3v3m4-3v3M6 14v3m4-3v3m4-3v3m4-3v3"
+            /></svg
+          >Scan price tag
+        </button>
+      </div>
+      <div id="layout">
+        <div id="controls">
+          <section>
+            <div class="row">
+              <h2><span>01</span>The purchase</h2>
+              <button id="reset">Reset</button>
+            </div>
+            <div class="examples" id="presets"></div>
+            <div class="fields">
+              <label
+                >Item<input
+                  id="item"
+                  maxlength="32"
+                  value="Phone upgrade" /></label
+              ><label
+                >Sticker price<input id="price" type="number" value="900"
+              /></label>
+              <label
+                >Monthly extras<input
+                  id="monthly"
+                  type="number"
+                  value="10" /></label
+              ><label
+                >Alternative price<input id="alt" type="number" value="480"
+              /></label>
+            </div>
+            <small
+              >Both prices include tax. We budget the same 12 months of extras
+              for either option.</small
+            >
+            <hr />
+            <h2><span>02</span>Your savings plan</h2>
+            <div class="fields">
+              <label
+                >Take-home pay / hour<input
+                  id="wage"
+                  type="number"
+                  value="20" /></label
+              ><label
+                >Savings / month<input id="deposit" type="number" value="300"
+              /></label>
+              <label
+                >Saving for<input
+                  id="goal"
+                  maxlength="30"
+                  value="Japan trip" /></label
+              ><label
+                >Goal amount<input id="target" type="number" value="2300"
+              /></label>
+              <label
+                >Already saved<input id="saved" type="number" value="1200"
+              /></label>
+              <div class="note">
+                Use your actual numbers or explore the sample budget.
+              </div>
+            </div>
+            <div id="error" role="alert"></div>
+          </section>
+        </div>
+        <div class="right">
+          <article id="paper" aria-live="polite">
+            <div class="receiptTop">
+              <b>GHOSTCOST</b><span id="serial">USD / 12 MONTHS</span>
+            </div>
+            <div class="row">
+              <h2 id="name"></h2>
+              <span id="mode"></span>
+            </div>
+            <div class="cost">
+              <div><strong id="hours"></strong><b>hours of work</b></div>
+              <div class="seal"><img src="ghost.svg" width="66" alt="" /></div>
+            </div>
+            <div class="line row">Upfront price <b id="upfront"></b></div>
+            <div class="line row">12 months of extras <b id="extras"></b></div>
+            <div class="line row total">First-year cost <b id="total"></b></div>
+            <div class="divider"></div>
+            <div class="row">
+              <h2 id="goalTitle"></h2>
+              <b id="delta"></b>
+            </div>
+            <small>Pick an option to see its receipt and goal date.</small>
+            <div id="plans"></div>
+            <p id="explain"></p>
+            <div class="barcode"></div>
+          </article>
+        </div>
+        <section id="reverse">
+          <div>
+            <div class="mini">03 / SET A LIMIT</div>
+            <h2>How long can your goal wait?</h2>
+            <label for="wait">Allow up to <b id="waitText"></b> of delay</label>
+            <input type="range" min="0" max="12" step="1" value="2" id="wait" />
+            <div class="row">
+              <small>On time</small><small>+12 months</small>
+            </div>
+          </div>
+          <div>
+            <small>Maximum sticker price</small><strong id="limit"></strong>
+            <p id="limitDetail"></p>
+            <button id="apply">Try this price →</button>
+          </div>
+        </section>
+      </div>
+      <button id="jump">View receipt ↓</button>
+      <footer>
+        <span>Private by default · Your inputs stay in this tab.</span>
+        <div>
+          <button id="print">Print / Save PDF</button
+          ><a href="https://github.com/misterantoniochow-gif/ghostcost"
+            >Source ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <dialog id="info">
+      <button data-close aria-label="Close">×</button>
+      <h2>How it works</h2>
+      <p>
+        Use one currency throughout. Changing the unit relabels the amounts
+        without converting them. Include taxes in both prices.
+      </p>
+      <p>
+        <b>Work time</b> equals the upfront price and a year of extras divided
+        by your hourly take-home pay. It’s a comparison, not a requirement to
+        work extra shifts.
+      </p>
+      <p>
+        <b>Goal timing</b> assumes the purchase and goal share one savings pot.
+        Set aside the entire first-year cost up front. The remaining gap is
+        covered by equal monthly deposits starting one month from today, rounded
+        up to whole deposits. If you’re short on cash, the estimate shows when
+        both are funded. It assumes no borrowing, investment returns or
+        inflation.
+      </p>
+      <p>
+        <b>Wait</b> funds the goal first, then the purchase. The price limit
+        uses the savings available by the allowed month, less the goal and one
+        year of extras. Estimates use your numbers and don’t assess other
+        obligations.
+      </p>
+      <p>
+        Photos are processed locally by Tesseract.js. No accounts, tracking or
+        bank connections. Results reset on reload.
+      </p>
+    </dialog>
+    <dialog id="reader">
+      <button data-close aria-label="Close">×</button>
+      <h2>Scan a price tag</h2>
+      <p>
+        Choose a clear photo or screenshot. Crop to the price for best results.
+        Use a period for cents.
+      </p>
+      <input
+        type="file"
+        id="file"
+        accept="image/jpeg,image/png,image/webp"
+      /><img id="preview" hidden alt="Selected price tag" />
+      <p role="status" id="status"></p>
+      <div id="choices"></div>
+      <button id="demo">Try a sample tag →</button>
+    </dialog>
+  </body>
+</html>
